@@ -1,0 +1,9 @@
+account_id = "88c7f393389968132a873a396196fe80"
+compatibility_date = "2023-06-11"
+main = "src/worker.ts"
+name = "well-known"
+routes = [
+  {pattern = "openpgpkey.outv.im/.well-known/openpgpkey/*", zone_name = "outv.im"},
+  {pattern = "outv.im/.well-known/webfinger*", zone_name = "outv.im"},
+]
+workers_dev = false
