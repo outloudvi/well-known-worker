@@ -2,12 +2,12 @@ import resolveWebfinger from './utils/webfinger'
 import resolveWkd from './utils/wkd'
 
 export default {
-  async fetch(request: Request) {
+  async fetch(request, env, ctx): Promise<Response> {
     return handleRequest(request).catch(
-      (err) => new Response(err.stack, { status: 500 })
+      (err) => new Response(err.stack, { status: 500 }),
     )
   },
-}
+} satisfies ExportedHandler<Env>
 
 async function handleRequest(request: Request): Promise<Response> {
   switch (new URL(request.url).hostname) {
